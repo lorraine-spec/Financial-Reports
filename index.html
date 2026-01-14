@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melsoft Financial Health Report 2025</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.4;
+            color: #000;
+            background: white;
+        }
+        
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 15mm;
+            margin: 0 auto;
+            background: white;
+            page-break-after: always;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #000 0%, #001f3f 100%);
+            color: white;
+            padding: 25px;
+            margin: -15mm -15mm 20px -15mm;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        
+        h2 {
+            color: #001f3f;
+            font-size: 18px;
+            margin: 20px 0 12px 0;
+            padding-bottom: 6px;
+            border-bottom: 3px solid #001f3f;
+        }
+        
+        h3 {
+            color: #001f3f;
+            font-size: 15px;
+            margin: 15px 0 8px 0;
+        }
+        
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 15px 0;
+        }
+        
+        .metric-card {
+            background: #f8f9fa;
+            border-left: 4px solid #001f3f;
+            padding: 12px;
+            border-radius: 4px;
+        }
+        
+        .metric-card.highlight {
+            background: #001f3f;
+            color: white;
+            border-left: 4px solid #000;
+        }
+        
+        .metric-label {
+            font-size: 11px;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+        
+        .metric-value {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        
+        .metric-sub {
+            font-size: 11px;
+            margin-top: 3px;
+            opacity: 0.75;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 200px;
+            margin: 15px 0;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .status-box {
+            padding: 10px 15px;
+            border-radius: 4px;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+        
+        .status-good {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+        
+        .status-warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            color: #856404;
+        }
+        
+        ul {
+            margin-left: 20px;
+            font-size: 13px;
+        }
+        
+        li {
+            margin: 6px 0;
+        }
+        
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12px 0;
+            font-size: 12px;
+        }
+        
+        .summary-table th {
+            background: #001f3f;
+            color: white;
+            padding: 8px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .summary-table td {
+            padding: 7px 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .summary-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .footer-note {
+            position: absolute;
+            bottom: 15mm;
+            left: 15mm;
+            right: 15mm;
+            font-size: 10px;
+            color: #666;
+            text-align: center;
+            padding-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .grade-badge {
+            display: inline-block;
+            background: #001f3f;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        @media print {
+            body {
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+            .page {
+                margin: 0;
+                page-break-after: always;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE 1: Overview & Key Metrics -->
+    <div class="page">
+        <div class="header">
+            <h1>Financial Health Report</h1>
+            <p>Melsoft Academy | January - December 2025</p>
+        </div>
+        
+        <h2>Executive Summary</h2>
+        <p style="margin: 10px 0; font-size: 14px;">Melsoft achieved strong profitability in 2025 with net earnings of <strong>R2.63 million</strong>. The Academy ended the year with a significantly improved cash position of <strong>R1.67 million</strong>, up from R89,018 at the start of the year.</p>
+        
+        <div style="text-align: center; margin: 15px 0;">
+            <span class="grade-badge">Overall Financial Health: B+</span>
+        </div>
+        
+        <h2>Key Financial Metrics</h2>
+        <div class="metric-grid">
+            <div class="metric-card highlight">
+                <div class="metric-label">Total Revenue</div>
+                <div class="metric-value">R6.83M</div>
+                <div class="metric-sub">Student fees & income</div>
+            </div>
+            <div class="metric-card highlight">
+                <div class="metric-label">Net Profit</div>
+                <div class="metric-value">R2.63M</div>
+                <div class="metric-sub">38.4% margin</div>
+            </div>
+            <div class="metric-card highlight">
+                <div class="metric-label">Cash Position</div>
+                <div class="metric-value">R1.67M</div>
+                <div class="metric-sub">Year-end balance</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Gross Profit Margin</div>
+                <div class="metric-value">83.8%</div>
+                <div class="metric-sub">Excellent efficiency</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Operating Expenses</div>
+                <div class="metric-value">R3.11M</div>
+                <div class="metric-sub">45.5% of revenue</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Student Receivables</div>
+                <div class="metric-value">R3.04M</div>
+                <div class="metric-sub">Outstanding fees</div>
+            </div>
+        </div>
+        
+        <h2>Monthly Profitability Trend</h2>
+        <div class="chart-container">
+            <canvas id="profitChart"></canvas>
+        </div>
+        
+        <div class="two-column" style="margin-top: 20px;">
+            <div class="status-box status-good">
+                <strong>✓ Strengths</strong><br>
+                • Excellent profit margins<br>
+                • Strong year-end cash reserves<br>
+                • High-value service model
+            </div>
+            <div class="status-box status-warning">
+                <strong>⚠ Areas for Attention</strong><br>
+                • High outstanding student fees<br>
+                • Revenue volatility across months<br>
+                • 6 months showed losses
+            </div>
+        </div>
+    </div>
+    
+    <!-- PAGE 2: Revenue & Expenses Analysis -->
+    <div class="page">
+        <div class="header">
+            <h1>Revenue & Expense Analysis</h1>
+            <p>Detailed breakdown of income and costs</p>
+        </div>
+        
+        <h2>Revenue Performance</h2>
+        <div class="chart-container">
+            <canvas id="revenueChart"></canvas>
+        </div>
+        
+        <p style="margin: 10px 0; font-size: 13px;">Revenue showed significant variation throughout the year. February's negative figure (-R531K) reflects corrections from January. The strongest months were April (R2.03M) and October (R957K). Quarter 3 experienced the lowest revenue levels.</p>
+        
+        <h2>Major Expense Categories</h2>
+        <div class="chart-container" style="height: 180px;">
+            <canvas id="expenseChart"></canvas>
+        </div>
+        
+        <table class="summary-table">
+            <tr>
+                <th>Expense Category</th>
+                <th>Annual Total</th>
+                <th>% of Expenses</th>
+            </tr>
+            <tr>
+                <td>Salaries & Wages</td>
+                <td>R904,912</td>
+                <td>29.1%</td>
+            </tr>
+            <tr>
+                <td>Consulting Fees</td>
+                <td>R802,835</td>
+                <td>25.8%</td>
+            </tr>
+            <tr>
+                <td>Bad Debts (Student write-offs)</td>
+                <td>R226,068</td>
+                <td>7.3%</td>
+            </tr>
+            <tr>
+                <td>Advertising</td>
+                <td>R190,761</td>
+                <td>6.1%</td>
+            </tr>
+            <tr>
+                <td>Rent</td>
+                <td>R179,243</td>
+                <td>5.8%</td>
+            </tr>
+            <tr>
+                <td>Dues & Subscriptions</td>
+                <td>R174,311</td>
+                <td>5.6%</td>
+            </tr>
+            <tr>
+                <td>Other Operating Costs</td>
+                <td>R633,172</td>
+                <td>20.3%</td>
+            </tr>
+        </table>
+        
+        <p style="margin: 10px 0; font-size: 13px;"><strong>Note:</strong> The R226,068 in bad debts represents student fees that could not be collected and had to be written off. This is 3.3% of total revenue.</p>
+    </div>
+    
+    <!-- PAGE 3: Cash Flow & Balance Sheet -->
+    <div class="page">
+        <div class="header">
+            <h1>Cash Flow & Financial Position</h1>
+            <p>Liquidity and asset analysis</p>
+        </div>
+        
+        <h2>Cash Flow Summary</h2>
+        <div class="metric-grid">
+            <div class="metric-card">
+                <div class="metric-label">Operating Cash Flow</div>
+                <div class="metric-value">R1.69M</div>
+                <div class="metric-sub">From operations</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Financing Cash Flow</div>
+                <div class="metric-value">-R190K</div>
+                <div class="metric-sub">Owner drawings</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Net Cash Increase</div>
+                <div class="metric-value">R1.50M</div>
+                <div class="metric-sub">Total year change</div>
+            </div>
+        </div>
+        
+        <div class="chart-container">
+            <canvas id="cashChart"></canvas>
+        </div>
+        
+        <p style="margin: 10px 0; font-size: 13px;">Cash flow was challenging mid-year with negative bank balances from March through May. December saw exceptional improvement with R1.57M positive cash flow, bringing year-end balance to R1.67M.</p>
+        
+        <h2>Balance Sheet Snapshot (December 31, 2025)</h2>
+        <div class="two-column">
+            <div>
+                <h3>Assets: R4.73M</h3>
+                <table class="summary-table">
+                    <tr>
+                        <td>Student Receivables</td>
+                        <td>R3,040,253</td>
+                    </tr>
+                    <tr>
+                        <td>Cash in Bank</td>
+                        <td>R1,674,880</td>
+                    </tr>
+                    <tr>
+                        <td>Property & Equipment</td>
+                        <td>R17,399</td>
+                    </tr>
+                </table>
+            </div>
+            <div>
+                <h3>Liabilities: R1.79M</h3>
+                <table class="summary-table">
+                    <tr>
+                        <td>Long-term Debt</td>
+                        <td>R1,644,494</td>
+                    </tr>
+                    <tr>
+                        <td>Accounts Payable</td>
+                        <td>R122,791</td>
+                    </tr>
+                    <tr>
+                        <td>VAT Payable</td>
+                        <td>R22,611</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <h3 style="margin-top: 15px;">Key Financial Ratios</h3>
+        <div class="metric-grid">
+            <div class="metric-card">
+                <div class="metric-label">Current Ratio</div>
+                <div class="metric-value">33.0</div>
+                <div class="metric-sub">Very healthy</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Debt-to-Equity</div>
+                <div class="metric-value">0.56</div>
+                <div class="metric-sub">Moderate leverage</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-label">Student Payment Days</div>
+                <div class="metric-value">162</div>
+                <div class="metric-sub">Collection period</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- PAGE 4: Recommendations & Conclusion -->
+    <div class="page">
+        <div class="header">
+            <h1>Recommendations & Outlook</h1>
+            <p>Strategic priorities for 2026</p>
+        </div>
+        
+        <h2>Priority Recommendations</h2>
+        
+        <h3>1. Improve Student Fee Collections</h3>
+        <ul>
+            <li><strong>Current situation:</strong> R3.04M in outstanding student fees (162-day collection period)</li>
+            <li><strong>Action:</strong> Implement stricter payment terms, require deposits, follow up on overdue accounts</li>
+            <li><strong>Impact:</strong> Could free up R1.5-2M in working capital</li>
+        </ul>
+        
+        <h3>2. Stabilize Monthly Revenue</h3>
+        <ul>
+            <li><strong>Current situation:</strong> Six months showed losses despite strong annual profit</li>
+            <li><strong>Action:</strong> Analyze enrollment patterns, consider semester-based pricing, develop retention programs</li>
+            <li><strong>Impact:</strong> More predictable cash flow and reduced financial volatility</li>
+        </ul>
+        
+        <h3>3. Review Consulting Costs</h3>
+        <ul>
+            <li><strong>Current situation:</strong> R803K spent on consulting (26% of total expenses)</li>
+            <li><strong>Action:</strong> Evaluate which services could be brought in-house or renegotiated</li>
+            <li><strong>Impact:</strong> Potential annual savings of R200-400K</li>
+        </ul>
+        
+        <h3>4. Optimize Debt Structure</h3>
+        <ul>
+            <li><strong>Current situation:</strong> R1.64M in new debt drawn in December while holding R1.67M cash</li>
+            <li><strong>Action:</strong> Review debt terms and determine optimal cash deployment strategy</li>
+            <li><strong>Impact:</strong> Reduce interest expense, improve return on assets</li>
+        </ul>
+        
+        <h2>Financial Health Summary</h2>
+        <div class="two-column">
+            <div style="background: #d4edda; padding: 15px; border-radius: 4px;">
+                <h3 style="color: #155724; margin-top: 0;">Strengths ✓</h3>
+                <ul style="color: #155724;">
+                    <li>Strong 38% net profit margin</li>
+                    <li>Excellent 84% gross margin</li>
+                    <li>Robust cash reserves</li>
+                    <li>Very healthy liquidity ratios</li>
+                    <li>Successful year-end collections</li>
+                </ul>
+            </div>
+            <div style="background: #fff3cd; padding: 15px; border-radius: 4px;">
+                <h3 style="color: #856404; margin-top: 0;">Challenges ⚠</h3>
+                <ul style="color: #856404;">
+                    <li>High student receivables</li>
+                    <li>R226K in bad debt write-offs</li>
+                    <li>Inconsistent monthly revenue</li>
+                    <li>Mid-year cash flow struggles</li>
+                    <li>High consulting expenses</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h2 style="margin-top: 20px;">Conclusion</h2>
+        <p style="font-size: 14px; line-height: 1.6;">Melsoft Academy demonstrated strong financial performance in 2025 with healthy profitability and a dramatically improved cash position by year-end. The business model is sound with excellent margins, indicating the Academy provides high-value education services.</p>
+        
+        <p style="font-size: 14px; line-height: 1.6; margin-top: 10px;">The primary challenge is converting student receivables to cash more efficiently. With R3.04M outstanding, improving collections from 162 days to 60-90 days would transform working capital management and reduce the need for external financing.</p>
+        
+        <p style="font-size: 14px; line-height: 1.6; margin-top: 10px;">Overall, Melsoft is financially healthy and well-positioned for 2026, with clear opportunities to optimize operations and strengthen cash management.</p>
+        
+        <div style="text-align: center; margin-top: 25px;">
+            <div class="grade-badge">Overall Grade: B+ (Strong Performance)</div>
+        </div>
+        
+        <div class="footer-note">
+            Prepared by Accounting Department | January 14, 2026 | Confidential
+        </div>
+    </div>
+
+    <script>
+        // Chart.js global settings
+        Chart.defaults.font.family = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+        Chart.defaults.color = '#000';
+        
+        const navyBlue = '#001f3f';
+        const black = '#000000';
+        const lightGray = '#f8f9fa';
+        
+        // Monthly Profit Chart
+        const profitCtx = document.getElementById('profitChart').getContext('2d');
+        new Chart(profitCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Monthly Net Profit (R thousands)',
+                    data: [1024, -1075, 438, 1800, -5, 272, -144, -71, -263, 739, 45, -134],
+                    backgroundColor: function(context) {
+                        const value = context.parsed.y;
+                        return value >= 0 ? navyBlue : '#dc3545';
+                    },
+                    borderColor: black,
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: '#e0e0e0' }
+                    }
+                }
+            }
+        });
+        
+        // Revenue Chart
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Monthly Revenue (R thousands)',
+                    data: [1399, -531, 1027, 2030, 361, 537, 190, 187, 141, 957, 310, 237],
+                    borderColor: navyBlue,
+                    backgroundColor: 'rgba(0, 31, 63, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        grid: { color: '#e0e0e0' }
+                    }
+                }
+            }
+        });
+        
+        // Expense Breakdown Chart
+        const expenseCtx = document.getElementById('expenseChart').getContext('2d');
+        new Chart(expenseCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Salaries', 'Consulting', 'Bad Debts', 'Advertising', 'Rent', 'Subscriptions', 'Other'],
+                datasets: [{
+                    data: [905, 803, 226, 191, 179, 174, 633],
+                    backgroundColor: [
+                        navyBlue,
+                        '#003366',
+                        '#004c99',
+                        '#0066cc',
+                        '#3385d6',
+                        '#66a3e0',
+                        '#99c2eb'
+                    ],
+                    borderColor: '#fff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { 
+                            boxWidth: 12,
+                            font: { size: 11 }
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Cash Flow Chart
+        const cashCtx = document.getElementById('cashChart').getContext('2d');
+        new Chart(cashCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Bank Balance (R thousands)',
+                    data: [89, 156, -60, -58, -74, 0.06, -7, 23, -9, -54, 104, 1675],
+                    borderColor: navyBlue,
+                    backgroundColor: 'rgba(0, 31, 63, 0.2)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: navyBlue,
+                    pointRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        grid: { color: '#e0e0e0' },
+                        ticks: {
+                            callback: function(value) {
+                                return 'R' + value + 'K';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Print function
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                // Uncomment below to auto-print
+                // window.print();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
